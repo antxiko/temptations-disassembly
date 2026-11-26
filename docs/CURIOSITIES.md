@@ -1,4 +1,6 @@
-# Findings
+# Curiosities
+
+## Findings
 
 Things that turned up while taking the game apart and that, as far as we have
 been able to check, were not documented anywhere. Each one comes with the
@@ -6,7 +8,7 @@ evidence behind it, so that anyone can verify it.
 
 ---
 
-## The cheater's punishment
+### The cheater's punishment
 
 In the binary, at address `0x7F94`, there is this sentence:
 
@@ -40,7 +42,7 @@ with its *«Aleluya, oh fray Arnulfo»*, and instead of letting you enjoy it the
 game writes the telling-off right on top of it. A punishment saved for the very
 end.
 
-### Which line it wipes out, exactly
+#### Which line it wipes out, exactly
 
 We forced the end of the game in the emulator, once with the flag clear and once
 with it set by hand, and compared the last line of the play area:
@@ -58,7 +60,7 @@ cheater has the invitation taken away.
 
 ![Ending with the cheat flag set](mapas/FINAL_con_trampa.png)
 
-### And it never fires
+#### And it never fires
 
 We searched all four of the game's binaries for any instruction that writes to
 `0x8F1E`, in every form: `ld (0x8F1E),a`, `ld hl,0x8F1E`, `ld de,…`,
@@ -68,7 +70,7 @@ No write, anywhere.
 The flag is zero on a clean tape and stays zero with the game running, so the
 punishment never triggers.
 
-### And now the good part: they forgot to initialise it
+#### And now the good part: they forgot to initialise it
 
 The game's start-up initialises fifteen variables, one after another:
 
@@ -99,7 +101,7 @@ from having their own game insult every honest player.
 
 ---
 
-## A 1988 misprint
+### A 1988 misprint
 
 The only published cheat for *Temptations* appeared in **MSX Book II**
 (Paulisoft, Brazil, 1988), page 62, in a loader signed `BY MBCF/88`. It says:
@@ -140,7 +142,7 @@ So the cheat published in 1988 had one digit wrong, and the good one is
 
 ---
 
-## Why the water in level 4 is green
+### Why the water in level 4 is green
 
 Level 4 is underwater: Fray Arnulfo turns into a fish, gravity disappears and
 you can swim freely. The interesting bit is how the background is done.
@@ -167,7 +169,7 @@ a single graphic having changed.
 
 ---
 
-## Four levels of seven screens, straight from the code
+### Four levels of seven screens, straight from the code
 
 The structure of the game does not have to be guessed at. The routine that
 decides what happens when a screen is finished says it:
@@ -190,7 +192,7 @@ FIN_DE_PANTALLA:
 
 ---
 
-## Leftovers from another build
+### Leftovers from another build
 
 Between `0xCA00` and `0xD000` there are 1,536 bytes the analysis does not claim.
 About 729 of them —`0xCA00-0xCC10` and `0xCE00-0xCEC7`— are real code: they
@@ -202,7 +204,7 @@ worth a warning: a chunk disassembling coherently is no proof that it ever runs.
 
 ---
 
-## And the bytes nobody touches
+### And the bytes nobody touches
 
 642 bytes were left unexplained. They were settled by putting memory watchpoints
 on every one of them and playing a full game in the emulator, with infinite lives
@@ -218,3 +220,86 @@ up to screen 27.
 - **545 bytes** were not touched by anything for the whole game. Among them, two
   orphan `RET`s: return instructions no path ever reaches, because the routine
   before them already ends with one of its own.
+
+## Open questions
+
+All 40,449 bytes sit in a named range and the listing gives the tape back byte
+for byte. That does not mean everything is known. What the listing itself treats
+as a guess is marked with `(?)`, and this is what is still left that way.
+
+### Two ranges the listing still calls "unidentified"
+
+`grafdesc`, at 0x5800–0x5CC0 (1,216 bytes), is described as *"graphics data not
+identified yet"*, and the stretches of `datos_juego` left at 0x5FC0–0x79C0 and
+0x7F80–0x8000 say *"screen maps, tables"* with the same doubt. Part of what is
+in there is known —`make sanity` knows the scoreboard template dumped to VRAM
+starts at 0x5FC0—, but the listing has not split it into named blocks yet. Until
+it does, those bytes have a place but no explanation.
+
+### Does a collision between two enemies kill too?
+
+Collision is not computed: the game reads bit 5 of STATFL (0xF3E7), the sprite
+collision flag the VDP leaves. The player takes planes 0 and 1 and the enemies
+6 to 13, which is why one hit kills. What has not been checked is whether two
+enemies overlapping each other also set that bit and kill the player without
+touching him.
+
+### Is it a flying mode?
+
+0x8469 sets variable 0x8F11 to 1, and while it is 1, 0x812E calls 0x857A, which
+reads the joystick to move the player up and down at will. It was named "VUELO"
+(flying) for what the code does; it has not been seen on screen.
+
+### Does it write to the wrong slot?
+
+At 0x885A, with IX already at 0x8F34, `ld (ix+005h),000h` writes 0x8F39, which is
+slot 5's X, not slot 4's. Whether that is a typo in the original or something is
+being missed is still undecided.
+
+### Sound effect 6
+
+It is called *OBJETO DESTRUIDO* (object destroyed) because 0x89DD fires it when
+the target runs out of hits, and it lasts 28 frames. The name comes from who
+calls it, not from hearing it. Nor is it settled how long the channel C note it
+uses lasts: with the counter at 2 it takes one or two frames, depending on the
+carry WRTPSG leaves before the `sbc` at 0xDC86.
+
+### The projectile's cell (2,21)
+
+When a projectile goes back to the stock it is parked at cell (2,21), which
+0x8AA9 turns into VRAM 0x1AA2: exactly the first cell of the ammunition strip on
+the scoreboard. Since it then jumps to 0x89FC, each available projectile redraws
+its icon there. That this is the purpose, and not just any parking spot, is
+interpretation.
+
+### How much stack is lost when you run out of lives?
+
+Quitting with CTRL+STOP loses **6 bytes of stack** each time, counted instruction
+by instruction from 0x832A. Running out of lives does the same —the `jp z` at
+0x84CF leaves a chain of CALLs without popping—, but those bytes are not counted.
+And the 33-byte cushion above the stack is the one **observed** in dumps, not a
+proven limit: nobody knows after how many games it would run out.
+
+### Where the 00/FF gaps come from
+
+Several gaps alternate 00 at even addresses and FF —or EF— at odd ones, and no data
+format behaves like that. The hypothesis is uninitialised dynamic RAM on the
+machine the tape was mastered on —in its favour, they all end exactly on a page
+boundary—, but the bytes alone cannot prove it.
+
+### Leftovers of an earlier version
+
+The dead block at 0xCA00 carries two copies in a row of the `HL+=A` routine and
+no longer has the shot template at 0x8CB8; the seven bytes of
+`resto_epilogo_irq` repeat the end of the interrupt routine, as if the effects
+engine had once hung off H.TIMI. Both fit an earlier version of the program,
+and neither can be proved from the bytes.
+
+### The sound player
+
+The tempo is stored as `3000/(tempo*16)`, and 3000 is 50×60: that fits a tempo in
+quarter notes per minute at 50 Hz with sixteen units per quarter note, but it is
+a reading. The `datos_psg` tables (0xD5C8–0xD760) are given as note periods and
+envelopes without having been taken apart. And the dead entry at 0xD015 drops
+bit 7 of the channel number: what it was for cannot be known, because nothing
+calls that routine.

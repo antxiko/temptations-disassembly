@@ -52,7 +52,7 @@ the game just writes a `12` into the video chip's backdrop colour register. On
 the MSX, colour 0 isn't black — it's transparent — so the whole screen changes at
 once. They re-skinned an entire level with one byte.
 
-More in [docs/FINDINGS.md](docs/FINDINGS.md). And in [docs/BUGS.md](docs/BUGS.md),
+More in [docs/CURIOSITIES.md](docs/CURIOSITIES.md). And in [docs/BUGS.md](docs/BUGS.md),
 three bugs the game has carried since 1988: a lives counter that never reaches
 10, items that delete the wrong neighbour, and a stack leak that eats memory game
 after game.
@@ -68,7 +68,7 @@ make
 
 That extracts the tape, generates the commented listings and checks everything
 holds together. Step-by-step instructions, including what to install, are in
-**[docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)**.
+**[docs/UNDER-THE-HOOD.md](docs/UNDER-THE-HOOD.md)**.
 
 If you only want to read, the commented `.asm` files are in [src/](src/) and
 nothing needs building.
@@ -77,15 +77,15 @@ nothing needs building.
 
 | | |
 |---|---|
-| [Getting started](docs/GETTING-STARTED.md) | Install, build, verify. Start here. |
+| [Getting started](docs/UNDER-THE-HOOD.md) | Install, build, verify. Start here. |
 | [The game](docs/THE-GAME.md) | What Temptations is, who made it, how it plays. |
-| [The tape](docs/THE-TAPE.md) | How it loads: the TSX format and Topo's turbo loader. |
-| [The code](docs/THE-CODE.md) | Memory map, routines, variables and data formats. |
-| [Findings](docs/FINDINGS.md) | The oddities, each with the evidence behind it. |
+| [The tape](docs/UNDER-THE-HOOD.md) | How it loads: the TSX format and Topo's turbo loader. |
+| [The code](docs/UNDER-THE-HOOD.md) | Memory map, routines, variables and data formats. |
+| [Findings](docs/CURIOSITIES.md) | The oddities, each with the evidence behind it. |
 | [Bugs](docs/BUGS.md) | Faults the game has had since 1988, with the code. |
 | [Tools](docs/TOOLS.md) | What each program in the project does. |
 | [Inventory](docs/INVENTARIO.txt) | Full listing of routines and data blocks. |
-| [All 29 screens](https://antxiko.github.io/temptations-disassembly/pantallas.html) | Gallery of every map. |
+| [All 29 screens](docs/THE-SCREENS.md) | Gallery of every map. |
 
 **Website:** <https://antxiko.github.io/temptations-disassembly/>
 

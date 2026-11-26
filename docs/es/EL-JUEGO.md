@@ -77,7 +77,7 @@ recto" no tienen lado definido, así que el juego bloquea el disparo.
 En el nivel 4 el protagonista se convierte en un pez: desaparece la gravedad y se
 puede nadar en las ocho direcciones.
 
-Puedes ver las 29 pantallas dibujadas en [pantallas.html](../pantallas.html).
+Puedes ver las 29 pantallas dibujadas en [pantallas.html](LAS-PANTALLAS.html).
 
 ## Objetos
 
@@ -107,7 +107,7 @@ barra de energía, ni tiempo. Un impacto y mueres.
 
 Empiezas con 9 vidas. Y son 9 de verdad: aunque el código parece querer permitir
 10, un fallo hace que nunca llegues a tener más de 9
-(ver [BUGS.md](BUGS.md)).
+(ver [BUGS.md](BUGS.html)).
 
 ## Sonido
 
@@ -117,7 +117,7 @@ no hay música**, solo efectos de sonido, reproducidos por el mismo motor.
 Ese motor es sorprendentemente completo para un juego de cinta: tres canales,
 quince comandos, envolventes de tono, volumen y ruido, instrumentos reutilizables
 y llamadas a frases musicales, todo en poco más de un kilobyte. Está descrito en
-[EL-CODIGO.md](EL-CODIGO.md).
+[EL-CODIGO.md](POR-DENTRO.html).
 
 ## Cómo termina
 
@@ -129,4 +129,4 @@ Superadas las 28 pantallas aparece la pantalla de victoria:
 *Alehop* era el siguiente juego de la casa. Y esa última línea, la de la
 invitación, es exactamente la que el juego te borra si detecta que has hecho
 trampas — aunque esa detección nunca llega a activarse. La historia completa está
-en [HALLAZGOS.md](HALLAZGOS.md).
+en [HALLAZGOS.md](CURIOSIDADES.html).

@@ -80,7 +80,7 @@ direction of the shot comes from the monk's animation state, and the "idle" and
 In level 4 the hero turns into a fish: gravity disappears and you can swim in all
 eight directions.
 
-You can see all 29 screens drawn out in [pantallas.html](pantallas.html).
+You can see all 29 screens drawn out in [pantallas.html](THE-SCREENS.html).
 
 ## Items
 
@@ -110,7 +110,7 @@ no timer. One hit and you die.
 
 You start with 9 lives. And it really is 9: although the code looks like it means
 to allow 10, a bug means you never get to have more than 9
-(see [BUGS.md](BUGS.md)).
+(see [BUGS.md](BUGS.html)).
 
 ## Sound
 
@@ -120,7 +120,7 @@ during play**, only sound effects, played by the same engine.
 That engine is surprisingly complete for a tape game: three channels, fifteen
 commands, pitch, volume and noise envelopes, reusable instruments and calls to
 musical phrases, all in a little over a kilobyte. It is described in
-[THE-CODE.md](THE-CODE.md).
+[THE-CODE.md](UNDER-THE-HOOD.html).
 
 ## How it ends
 
@@ -135,4 +135,4 @@ heaven. 'SOLUM VICTORIUS EST GLORIA'. Will you dare to take on 'ALEHOP'?"*)
 *Alehop* was the company's next game. And that last line, the invitation, is
 exactly the one the game erases if it detects that you have cheated — although
 that detection never actually fires. The full story is in
-[FINDINGS.md](FINDINGS.md).
+[FINDINGS.md](CURIOSITIES.html).

@@ -51,8 +51,8 @@ el juego solo escribe un `12` en el registro de color de fondo del vídeo. En el
 chip del MSX el color 0 no es negro, es transparente, así que toda la pantalla se
 tiñe de golpe. Cambiaron la ambientación de un nivel entero tocando un byte.
 
-Hay más en [docs/HALLAZGOS.md](docs/HALLAZGOS.md). Y en
-[docs/BUGS.md](docs/BUGS.md), tres fallos que el juego arrastra desde 1988: el
+Hay más en [docs/es/CURIOSIDADES.md](docs/es/CURIOSIDADES.md). Y en
+[docs/es/BUGS.md](docs/es/BUGS.md), tres fallos que el juego arrastra desde 1988: el
 tope de vidas que nunca llega a 10, los objetos que borran al vecino equivocado,
 y una fuga de pila que se come la memoria partida tras partida.
 
@@ -67,7 +67,7 @@ make
 
 Eso extrae la cinta, genera los listados comentados y comprueba que todo cuadra.
 La guía paso a paso, con lo que hay que instalar, está en
-**[docs/COMO-EMPEZAR.md](docs/COMO-EMPEZAR.md)**.
+**[docs/es/POR-DENTRO.md](docs/es/POR-DENTRO.md)**.
 
 Si solo quieres leer, los `.asm` comentados están en [src/](src/) y no hace falta
 compilar nada.
@@ -76,15 +76,15 @@ compilar nada.
 
 | | |
 |---|---|
-| [Cómo empezar](docs/COMO-EMPEZAR.md) | Instalar, generar y verificar. Empieza por aquí. |
-| [El juego](docs/EL-JUEGO.md) | Qué es Temptations, quién lo hizo, cómo se juega. |
-| [La cinta](docs/LA-CINTA.md) | Cómo carga: el formato TSX y el cargador turbo de Topo. |
-| [El código](docs/EL-CODIGO.md) | Mapa de memoria, rutinas, variables y formatos de datos. |
-| [Hallazgos](docs/HALLAZGOS.md) | Las curiosidades, con la evidencia de cada una. |
-| [Bugs](docs/BUGS.md) | Fallos que el juego tiene desde 1988, con su código. |
-| [Herramientas](docs/HERRAMIENTAS.md) | Qué hace cada programa del proyecto. |
+| [Cómo empezar](docs/es/POR-DENTRO.md) | Instalar, generar y verificar. Empieza por aquí. |
+| [El juego](docs/es/EL-JUEGO.md) | Qué es Temptations, quién lo hizo, cómo se juega. |
+| [La cinta](docs/es/POR-DENTRO.md) | Cómo carga: el formato TSX y el cargador turbo de Topo. |
+| [El código](docs/es/POR-DENTRO.md) | Mapa de memoria, rutinas, variables y formatos de datos. |
+| [Hallazgos](docs/es/CURIOSIDADES.md) | Las curiosidades, con la evidencia de cada una. |
+| [Bugs](docs/es/BUGS.md) | Fallos que el juego tiene desde 1988, con su código. |
+| [Herramientas](docs/es/HERRAMIENTAS.md) | Qué hace cada programa del proyecto. |
 | [Inventario](docs/INVENTARIO.txt) | Listado completo de rutinas y datos. |
-| [Las 29 pantallas](docs/pantallas.html) | Galería de todos los mapas. |
+| [Las 29 pantallas](docs/es/LAS-PANTALLAS.md) | Galería de todos los mapas. |
 
 ## Cómo está montado
 

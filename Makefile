@@ -129,6 +129,24 @@ test:
 
 .PHONY: test
 
+# La web: bilingue, el ingles en docs/ y el castellano en docs/es/. En el
+# repositorio solo van las paginas en markdown; GitHub Pages las convierte con
+# Jekyll (tools/jekyll.py escribe su configuracion y plantillas). La portada la
+# monta make_web.py con lo de tools/contenido_web.py y el logotipo lo recorta
+# tools/logotipo.py del binario del juego. Para comprobar los enlaces se
+# construye en local con el mismo Jekyll (3.10).
+JEKYLL ?= C:/msys64/mingw64/bin/ruby C:/msys64/mingw64/bin/jekyll
+web: dump/turbo2_ram.bin
+	python3 tools/logotipo.py dump/turbo2_ram.bin docs/imagenes/logo.png
+	python3 tools/jekyll.py docs
+	python3 tools/make_web.py docs/imagenes docs/index.html en
+	python3 tools/make_web.py docs/imagenes docs/es/index.html es
+	rm -rf work/_site
+	$(JEKYLL) build -s docs -d work/_site
+	python3 tools/check_enlaces.py work/_site
+
+.PHONY: web
+
 # No borra los .asm: son el producto que el README ofrece para leer sin
 # compilar nada. Para rehacerlos: make listados
 clean:
