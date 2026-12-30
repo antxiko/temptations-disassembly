@@ -58,6 +58,141 @@ L 0x8076 INIT_PRINCIPAL   Continuacion del arranque: prepara el menu
 C 0x807B Desactiva el "click" de teclado
 C 0x8081 Pinta la pantalla de presentacion (texto del monje y creditos)
 C 0x808D Atributos de sprites -> VRAM 0x1B00
+C 0x8090 Las entradas de sprite de la presentacion, guardadas en 0x8C60
+C 0x8093 Cuatro entradas de cuatro bytes
+C 0x80BD 28 bytes: siete ranuras de cuatro
+C 0x8112 La partida empieza en la pantalla 0, que EMPIEZA_NIVEL ya ha dejado pintada
+C 0x8133 Cero es el modo normal, con gravedad: se salta el vuelo
+C 0x8154 Del 3 al 10 va por el aire
+C 0x81DD B = X y C = Y, ya movidas en esta misma vuelta: es lo que piden las sondas
+C 0x8201 La misma reaccion que por la izquierda
+C 0x822A El estado de caida, en D para comparar y en E para guardarlo
+C 0x8254 Este AND sobra: tras seis SRL ya solo quedan esos dos bits
+C 0x8260 Aterriza: estado nuevo...
+C 0x8264 ...desde su primer paso
+C 0x82E0 HL = paso * 4, el fotograma dentro de su ranura
+C 0x82EA El Z80 no tiene LD IY,DE: se pone a cero y se suma
+C 0x8310 Un byte por estado
+C 0x8315 El VDP solo tiene 32 sprites, asi que la mitad de estas 64 escrituras cae detras de su tabla
+C 0x8378 Dos sprites de cuatro bytes
+C 0x83A5 Tiles por debajo de 0xA9: tipo 0, fondo
+C 0x83AC Tile 0xA9: tipo 1, no estorba al jugador pero hace girar a los enemigos
+C 0x83B3 Tile 0xAA: tipo 2, las alitas
+C 0x83BA Tile 0xAB: tipo 3, vida extra
+C 0x83C1 Tile 0xAC: tipo 4, municion
+C 0x83C8 Tile 0xAD: tipo 5, arma
+C 0x83CF Tiles 0xAE a 0xEC: tipo 6, pared y suelo
+C 0x83D6 Tiles 0xED a 0xF6: tipo 7, mortales
+C 0x83D9 Tiles 0xF7 en adelante: tipo 8, frena de lado pero no sostiene
+C 0x83DC La primera lectura destroza la posicion
+C 0x83DD X-1: la columna pegada al costado
+C 0x83E4 El tipo de la esquina de arriba espera en la pila
+C 0x83E5 Y+15: la fila de abajo del sprite
+C 0x83ED Gana el tipo mas alto de los dos
+C 0x840A La primera lectura destroza la posicion
+C 0x840B X+16: la columna pegada al costado derecho
+C 0x8415 El tipo de la esquina de arriba espera en la pila
+C 0x841A Y+15: la fila de abajo del sprite
+C 0x8421 Gana el tipo mas alto de los dos
+C 0x843A D = el primer tipo leido; el segundo viene en A
+C 0x843D Resta solo para comparar: decide el acarreo
+C 0x8440 Gana el segundo: sale en A y el primero se tira
+C 0x8443 Gana el primero: se tira el segundo...
+C 0x8444 ...y sale el que esperaba en la pila
+C 0x8471 Paso 0 de la secuencia de vuelo
+C 0x849C Desde el primer paso de la secuencia de morir
+C 0x84BC Una pasada menos de las diez
+C 0x850C La barra, en E, para juntarla con el boton
+C 0x8515 Sin pulsar ninguno de los dos, sigue esperando
+C 0x8586 Centro: nada que mover
+C 0x85D1 B = X y C = Y para la sonda
+C 0x85F8 Tipo 6: suelo solido, no baja
+C 0x861F Nada le frena, pero el tile puede ser objeto o trampa
+C 0x8622 Dos pixeles a la izquierda
+C 0x8667 Sin sprites mientras se desplaza la pantalla
+C 0x86A9 De 0 a 8 vidas, el numero pasa tal cual
+C 0x86D0 El nivel interno 0 se ve como un 1
+C 0x86EC Un icono mas ya pintado
+C 0x86FA Ya estan todos los iconos
+C 0x8706 BC = pantalla * 256, y el SLA de B lo deja en * 512
+C 0x8716 Siempre al principio de la tabla de nombres: lo que avanza es el origen
+C 0x8719 El origen se guarda para el paso siguiente, que LDIRVM no lo conserva
+C 0x8726 Un paso menos de los 17
+C 0x873E B = X, C = Y y E = animacion: la misma llamada que para el jugador
+C 0x8747 El paso dentro de la secuencia es el byte +4
+C 0x877D El paso siguiente, para la proxima vuelta
+C 0x8784 La animacion dice si este enemigo ya esta muerto
+C 0x878C La posicion nueva, en pixeles
+C 0x8795 ...y si topa con algo se da la vuelta
+C 0x8798 Hay que recargar la posicion, que la sonda anterior la ha estropeado
+C 0x87A4 Siguiente enemigo y siguiente par de planos de sprite
+C 0x87BC La vida extra, la municion y el arma tampoco le estorban
+C 0x87CE Animacion + 17: el mismo bicho mirando al otro lado
+C 0x87D5 El CP ha dejado el acarreo a cero, asi que resta 17 justos
+C 0x87E9 La explosion, desde su primer paso
+C 0x8827 X de partida
+C 0x882D Y de partida
+C 0x8833 Animacion, que es lo que distingue a un bicho de otro
+C 0x8839 Contador de impactos
+C 0x884C Un enemigo menos por copiar
+C 0x8861 DE = pantalla * 16 otra vez, ahora para los rompibles
+C 0x888A La barra queda en B mientras se lee el boton
+C 0x8892 Vale cualquiera de los dos
+C 0x88B1 Gatillo sin soltar: no hay disparo
+C 0x88B7 Cuenta de ranuras miradas
+C 0x88C7 Ranura ocupada: cuatro bytes hasta la siguiente
+C 0x8901 Ahora la fila, desde la Y
+C 0x8910 La casilla recien calculada, en B y C
+C 0x8933 Empieza por la primera ranura
+C 0x893C B = columna y C = fila del proyectil
+C 0x8954 Indice del cofre con el que se compara, de 0 a 3
+C 0x8967 Al tirar a la izquierda el ADD de 0xFF deja acarreo y aqui se resta uno de mas: se compara dos casillas por delante, no una
+C 0x89A9 Columna 32: ha salido por la derecha
+C 0x89AE Ni pared ni borde: se pinta
+C 0x89B4 La fila del cofre
+C 0x89D9 Todavia aguanta mas tiros
+C 0x89E0 La casilla del cofre, para poner en el mapa lo que llevaba dentro
+C 0x8A13 0 mirando a la derecha, 1 a la izquierda
+C 0x8A3F El proyectil se acaba aqui: pared, trampa o borde de la pantalla
+C 0x8A42 Se pinta ya aparcado, encima del primer icono de municion
+C 0x8A54 Y como tile tapado, el 0
+C 0x8A5E Cuenta de enemigos mirados
+C 0x8A66 Primero la columna; la fila solo se mira si esta coincide
+C 0x8A79 Cinco bytes por enemigo
+C 0x8A81 Recalcula la casilla del enemigo, aunque B y C no han cambiado desde 0x8A63
+C 0x8AA9 Conserva todo menos HL: quien llama sigue usando la casilla
+C 0x8AAC DE = columna
+C 0x8AC8 Base de la tabla mas la columna...
+C 0x8AC9 ...mas la fila por 32
+C 0x8AE3 Busca en la copia de RAM, no en la VRAM
+C 0x8AE6 512 casillas: la pantalla entera
+C 0x8AF5 HL = la casilla encontrada
+C 0x8AF8 Se repinta el mapa entero aunque solo cambie una casilla
+C 0x8B02 Las 16 filas de juego
+C 0x8B2C 1216 bytes: 38 patrones de sprite de 16x16
+C 0x8B2F Desde el patron 26: los 26 primeros, del 0 al 25, no se tocan
+C 0x8B52 Desde aqui, como cualquier otro cambio de nivel
+C 0x8B8E 32 casillas: una fila entera
+C 0x8B9D Deja la pantalla vacia para el rotulo
+C 0x8BC6 Enemigos, mapa y marcador de la primera pantalla del nivel
+C 0x8BE7 768 casillas: las 24 filas
+C 0x8BF6 Diez caracteres justos
+C 0x8C21 Baja uno de los dos sprites del jugador a Y=0xC8, por debajo de la pantalla
+C 0x8C29 Y el otro
+C 0x8C31 Una pausa antes de borrar la pantalla
+C 0x8C37 El rotulo de fin de partida
+C 0x8C3D Dos pausas seguidas para que de tiempo a leerlo
+C 0x8C46 La X, entre ocho
+C 0x8C4F Y la Y, tambien entre ocho
+C 0x8C5A El indice, en DE
+C 0x8E00 Paso 1: entra la primera columna
+C 0x8E05 Cada paso repinta las 16 filas
+C 0x8E39 El origen espera en la pila mientras se calcula el destino
+C 0x8E3D La misma fila por 32, ahora sobre la tabla de nombres
+C 0x8E65 Pantalla * 512, con E a cero
+C 0x8E6A Y la fila por 32 dentro del mapa nuevo
+C 0x8E8B El origen, otra vez a la pila
+C 0x8E8C El destino: la misma fila en la tabla de nombres
 
 # =============================================================================
 # REPRODUCTOR DE SONIDO PSG
@@ -78,10 +213,12 @@ L 0xD000 IRQ_HANDLER      Manejador de la interrupcion de temporizador
 C 0xD000 Quita de la pila la direccion de retorno que metio la BIOS
 C 0xD002 Todo el trabajo real: avanzar los 3 canales de sonido
 C 0xD005 Restaura el contexto completo que la BIOS habia apilado
+C 0xD00D Y tambien los registros alternativos
 
 L 0xD041 SND_SET_CANAL    Asigna al canal A los datos de sonido que apunta DE
 C 0xD043 46 bytes por canal
 C 0xD046 HL = 0xD53E + A*46 -> estructura del canal A
+C 0xD051 Los 46 bytes a cero
 
 L 0xD060 SND_UPDATE       Avanza los 3 canales un tick; se llama desde la IRQ
 C 0xD061 Tres canales del PSG
@@ -95,6 +232,35 @@ C 0xD093 Indice de comando 0..14
 C 0xD095 Tabla de saltos de comandos
 C 0xD098 HL = word en (0xD513 + A*2)
 C 0xD09B Salta al comando. El trazador no puede seguir esto: los 15 destinos se siembran a mano en game.entries
+C 0xD0A8 Periodo de la nota, en +0A y +0B
+C 0xD0AE La nota ya esta leida: el puntero pasa al byte siguiente
+C 0xD0B5 Cada nota vuelve a empezar la envolvente de volumen
+C 0xD0BC Y la de tono
+C 0xD0CD La duracion vigente pasa a ser la cuenta atras
+C 0xD127 IY vuelve al principio del canal, ahora para las fases de tono
+C 0xD12B Tres fases de tono
+C 0xD135 Aun falta para el siguiente escalon
+C 0xD13C Escalones que le quedan a esta fase
+C 0xD146 El paso de tono, que lleva signo
+C 0xD182 Fase agotada: IY salta a la siguiente
+C 0xD192 Recupera la cuenta de canales y los punteros a la sombra del PSG
+C 0xD1A6 El byte alto, con el acarreo del bajo
+C 0xD1F6 El bit 2 dice si la envolvente de ruido se repite
+C 0xD25A El operando va justo detras del comando
+C 0xD25C En +09, el volumen de partida al que se suma la envolvente
+C 0xD26E La duracion en ticks, en +06 y +07
+C 0xD27C En +08, de donde se aplica con cada nota
+C 0xD2AB nn * 16
+C 0xD2B4 El divisor pasa de HL a DE
+C 0xD2DA El puntero de arranque (+00) vuelve a ser el de lectura (+02)
+C 0xD3A4 En el registro 7 sonar es un cero, asi que se invierte lo pedido
+C 0xD3B6 La copia en RAM del registro 7
+C 0xD407 BC es el puntero de lectura de la melodia y no se puede perder
+C 0xD408 Los ocho bits del multiplicador
+C 0xD40C Bit a cero: esta vuelta no suma
+C 0xD40F DE al doble para el bit siguiente
+C 0xD418 El resto empieza a cero
+C 0xD41B El dividendo queda repartido entre A, la parte alta, y C, la baja
 
 L 0xD402 SND_MUL          Multiplica para calcular el offset de un canal
 L 0xD431 SND_JUMPIDX      HL = puntero nº A de la tabla que apunta HL
@@ -120,6 +286,7 @@ B 0xDA00 "LUIGILOPEZ '88 - MUSICA:GOMINOLAS".
 L 0xDA00 MENU_PRINCIPAL   Pantalla de presentacion con musica; sale al pulsar disparo
 C 0xDA01 Guarda el hook H.TIMI original para poder restaurarlo al salir
 C 0xDA0D Escribe un JP 0xD000 sobre el hook: engancha la interrupcion
+C 0xDA12 El destino del salto: el manejador de 0xD000
 C 0xDA18 Canal 0 <- melodia de 0xD760
 C 0xDA21 Canal 1 <- melodia de 0xD891
 C 0xDA28 Canal 2 <- melodia de 0xD8F8
@@ -127,6 +294,7 @@ C 0xDA2E Espera un frame (la IRQ va avanzando la musica mientras tanto)
 C 0xDA33 GTTRIG: lee el gatillo (barra espaciadora o boton del joystick)
 C 0xDA38 Si no han pulsado, sigue sonando la musica
 C 0xDA3B Han pulsado: puntero nulo a los 3 canales = callar la musica
+C 0xDA43 Lo mismo con los otros dos canales
 C 0xDA4E Devuelve el hook H.TIMI a como estaba
 
 # =============================================================================
@@ -1194,9 +1362,11 @@ C 0xd3a6 0x09 = tono + ruido del canal 0; se desplaza tantas veces como canal se
 C 0xd3b9 Primero apaga los dos bits del canal y luego enciende los que pedia A
 C 0xd3ce Guarda la direccion de retorno en 0xD5D6 + canal*2
 C 0xd3d1 Tabla de 11 punteros a frases. Solo hay un nivel: una frase no puede llamar a otra
+C 0xDA54 Y los dos bytes de la direccion
 C 0xdb00 Contador de frames libre; solo se incrementa, nunca se reinicia. Los efectos lo usan para dividir la frecuencia
 C 0xdb07 EFECTO 1 - PASO (canal A). 0 = apagado
 C 0xdb12 El paso solo suena en 1 de cada 8 frames: de ahi el 'toc' seco
+C 0xDB19 El registro 7 se lee, se retoca y se escribe: lo comparten todos los efectos
 C 0xdb1e Bit 0 a cero en el registro 7: habilita el TONO del canal A
 C 0xdb26 Volumen 11 en el canal A
 C 0xdb2d Registro 1 (afinacion gruesa de A) = 0x10, pero el PSG solo usa 4 bits: se queda en 0
@@ -1217,26 +1387,43 @@ C 0xdbc7 Bit 1 a cero en el registro 7: habilita el TONO del canal B
 C 0xdbcf El complemento del contador: segun baja el contador sube el periodo, o sea barrido descendente
 C 0xdbd6 Byte alto del periodo del canal B. El byte bajo (registro 2) no se toca en toda la rutina y vale 0 en partida
 C 0xdbdb Los ultimos 6 frames bajan el volumen de 11 a 6: desvanecido final
+C 0xDBE3 De 11, cuando quedan 6 frames, a 6 en el ultimo
+C 0xDBE8 Volumen 11 mientras queden 7 frames o mas
 C 0xdbf0 15 frames de duracion (el valor que pone 0x88EF)
 C 0xdbfc Apaga el tono del canal B
+C 0xDC01 Bit 1 a uno: tono del canal B callado
 C 0xdc09 EFECTO 4 - MUERTE (canal B). Lo disparan 0x8499 (muere el jugador) y 0x87F0 (muere una entidad de 0x8F20)
 C 0xdc11 Trino: suena un frame si y otro no, segun la paridad del contador
+C 0xDC1B Bit 1 a cero: suena el tono del canal B
 C 0xdc23 Complemento y mitad: el periodo va bajando, el trino sube de tono
+C 0xDC31 Volumen 11 en el canal B
+C 0xDC40 Contador impar: el canal B calla
 C 0xdc48 Este contador cuenta hacia ARRIBA: con 0xEC (0x8499) son 20 frames
 C 0xdc61 EFECTO 5 - IMPACTO DEL DISPARO (canal C)
+C 0xDC6E Bit 2 a cero: suena el tono del canal C
+C 0xDC76 Volumen 11 en el canal C
 C 0xdc7d Byte alto del periodo del canal C = contador; con 2 (0x89BE) dura uno o dos frames (?), ver el sbc de abajo
 C 0xdc86 Decrementa con sbc y no con sub: el acarreo es el que deje WRTPSG, o sea puede restar 1 o 2 (?)
+C 0xDC98 Fin del efecto: tono del canal C callado
 C 0xdca0 EFECTO 6 - OBJETO DESTRUIDO (?) (canal C); lo dispara 0x89DD cuando el objetivo agota sus impactos
+C 0xDCAD Bit 2 a cero: suena el tono del canal C
 C 0xdcb5 Periodo fijo 0x0101 en el canal C: unos 870 Hz
 C 0xdcc3 Volumen = contador/2; si llegase a 15 o mas se fijaria en 12, pero arrancando en 28 el maximo real es 14. Se va apagando solo
 C 0xdcd8 Con 0x1C (0x89DD) son 28 frames
+C 0xDCE9 Fin del efecto: tono del canal C callado
 C 0xdcf1 EFECTO 7 - RECOGER OBJETO (canal C). Lo usan los cuatro objetos: 0x8482, 0x8520, 0x853D y 0x8558
+C 0xDCFE Bit 2 a cero: suena el tono del canal C
+C 0xDD06 Volumen 11 en el canal C
+C 0xDD0D Byte bajo del periodo, fijo a 1
 C 0xdd14 Complemento del contador: el periodo cae de 0x0401 a 0x0001, barrido ascendente
 C 0xdd1e Solo avanza 1 de cada 4 frames: con 0xFB son 5 pasos, 20 frames
+C 0xDD2B Cuenta hacia arriba y se acaba al dar la vuelta a cero
+C 0xDD3A Fin del efecto: tono del canal C callado
 C 0xdd42 EFECTO 8 - RUIDO PULSANTE (canal A). Unico disparador: 0x847D, al recoger el objeto que activa el vuelo. NO es la muerte
 C 0xdd4f Pone RUIDO en el canal A (bit 3 a cero) y le quita el TONO (bit 0 a uno)
 C 0xdd59 Periodo de ruido; el PSG solo mira 5 bits, 0xC8 and 0x1F = 8
 C 0xdd60 Cada 8 frames vuelve a golpear
+C 0xDD6A El volumen que tiene ahora el canal A
 C 0xdd6f Entre golpe y golpe el volumen baja de dos en dos
 C 0xdd71 Si el volumen ha dado la vuelta por debajo de cero se queda en 0
 C 0xdd86 Frame de golpe: volumen 11 otra vez
@@ -1912,3 +2099,4 @@ C 0x8EC2 Las 16 filas del area de juego; el marcador de abajo no se toca
 C 0x8EC7 Fila completa: un paso mas de scroll
 C 0x8ECE 32 pasos y la pantalla nueva esta entera: se acabo
 C 0x8ED1 Un HALT por paso, o sea que la cortinilla tarda 32 interrupciones, algo mas de medio segundo
+C 0xDD9F Bit 3 a uno: ruido del canal A callado
