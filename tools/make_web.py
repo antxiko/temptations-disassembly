@@ -46,7 +46,7 @@ TXT = {
                 (mil(DATOS, "es"), "bytes de datos"),
                 ("0", "bytes sin identificar")],
         pie_leg="Esto es trabajo de documentación y preservación: el código y "
-                "los gráficos siguen siendo de sus autores y de Konami, y la "
+                "los gráficos siguen siendo de sus autores y de sus titulares, y la "
                 "imagen del cartucho no se distribuye.",
     ),
     "en": dict(
@@ -60,7 +60,7 @@ TXT = {
                 (mil(DATOS, "en"), "bytes of data"),
                 ("0", "bytes unidentified")],
         pie_leg="This is documentation and preservation work: the code and "
-                "artwork still belong to their authors and to Konami, and the "
+                "artwork still belong to their authors and rights holders, and the "
                 "cartridge image is not distributed.",
     ),
 }

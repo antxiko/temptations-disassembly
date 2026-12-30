@@ -28,8 +28,9 @@ from estilo_web import ESTILO                                          # noqa: E
 from contenido_web import NOMBRE, ANIO, PIE_LEGAL, PAGINAS, VIEJAS     # noqa: E402
 import contenido_web as CW                                              # noqa: E402
 
-# La casa que lo publico: Konami salvo que el juego diga otra
-EDITOR = getattr(CW, "EDITOR", "Konami")
+# La casa que lo publico, si el juego la dice
+EDITOR = getattr(CW, "EDITOR", "")
+CASA = "%s, %s" % (EDITOR, ANIO) if EDITOR else str(ANIO)
 
 CONFIG = """# Lo escribe tools/jekyll.py: no se toca a mano.
 markdown: kramdown
@@ -83,7 +84,7 @@ def plantilla(idioma):
                 'English</a>')
     return ('<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-            f'<title>{{{{ page.title }}}} — {NOMBRE} ({EDITOR}, {ANIO})</title>\n'
+            f'<title>{{{{ page.title }}}} — {NOMBRE} ({CASA})</title>\n'
             f'<style>{ESTILO}</style>\n'
             f'<div class="w"><nav class="top">{nav}</nav>\n'
             '{{ content }}\n'
